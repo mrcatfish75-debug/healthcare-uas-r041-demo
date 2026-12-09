@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: healthcare-uas-r041-demo
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: python -m pip install -r requirements.txt
+    startCommand: 'python -m streamlit run app.py --server.address 0.0.0.0 --server.port "$PORT" --server.fileWatcherType none'
+    healthCheckPath: /_stcore/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.16"
