@@ -1,22 +1,22 @@
-# Healthcare Dashboard R04.1 Final
+# Healthcare Dashboard R05
 
 Dashboard UAS Visualisasi Data untuk menjelajahi jumlah catatan masuk, sebaran tagihan, serta komposisi usia dan gender. Sumbernya adalah [Healthcare Dataset v2 di Kaggle](https://www.kaggle.com/datasets/prasad22/healthcare-dataset/data). Dataset bersifat sintetis. Dashboard memakai CSV bersih yang sudah disertakan.
 
-R04.1 Final membuka tren dalam **Catatan per hari** dan menampilkan komposisi kondisi medis sebagai grafik titik. Satu panel utama memuat filter, indikator, grafik, dan metodologi.
+R05 memakai Noto Serif untuk judul dan Noto Sans untuk kontrol, angka, tabel, serta grafik. Kedua font disertakan dalam folder `static/`. Header lebih ringkas dan pembatas antarbab menggantikan bingkai per grafik. Pratinjau memakai dataset dan perhitungan R04.1 Final. Tren dibuka dalam **Catatan per hari** dan komposisi kondisi medis tetap berupa grafik titik.
 
 ## Jalankan di Windows
 
-1. Ekstrak seluruh ZIP ke folder baru, misalnya `D:\healthcare-dashboard-uas-r04.1`.
+1. Ekstrak seluruh ZIP ke folder baru, misalnya `D:\healthcare-dashboard-uas-r05`.
 2. Buka PowerShell dan jalankan perintah berikut. Skrip membuat lingkungan Python 3.13 dan memasang dependensi pada eksekusi pertama.
 
     ```powershell
-    Set-Location 'D:\healthcare-dashboard-uas-r04.1'
-    powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Jalankan-R04.1.ps1
+    Set-Location 'D:\healthcare-dashboard-uas-r05'
+    powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Jalankan-R05.ps1
     ```
 
-3. Buka [http://127.0.0.1:8508](http://127.0.0.1:8508). Tekan Ctrl+C di PowerShell untuk menghentikan dashboard.
+3. Buka [http://127.0.0.1:8509](http://127.0.0.1:8509). Tekan Ctrl+C di PowerShell untuk menghentikan dashboard.
 
-Untuk menjalankan pengujian, tambahkan `-Test`. Gunakan `-Install` jika instalasi dependensi sebelumnya terputus dan `-Port 8509` jika port bawaan sedang dipakai.
+Untuk menjalankan pengujian, tambahkan `-Test`. Gunakan `-Install` jika instalasi dependensi sebelumnya terputus dan `-Port 8510` jika port bawaan sedang dipakai.
 
 Perintah manual tersedia untuk PowerShell yang membatasi eksekusi skrip.
 
@@ -24,7 +24,7 @@ Perintah manual tersedia untuk PowerShell yang membatasi eksekusi skrip.
 py -3.13 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
-.\.venv\Scripts\python.exe -m streamlit run app.py --server.address 127.0.0.1 --server.port 8508
+.\.venv\Scripts\python.exe -m streamlit run app.py --server.address 127.0.0.1 --server.port 8509
 ```
 
 ## Cara membaca dashboard

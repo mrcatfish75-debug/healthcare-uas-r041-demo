@@ -23,7 +23,7 @@ LOGGER = logging.getLogger(__name__)
 PAGE_TITLE = "Penerimaan Pasien di Rumah Sakit"
 DEFAULT_TREND_MEASURE = "Catatan per hari"
 
-st.set_page_config(page_title=f"{PAGE_TITLE} · R04.1 Final", layout="wide")
+st.set_page_config(page_title=f"{PAGE_TITLE} · R05", layout="wide")
 
 
 @st.cache_data(show_spinner=False)
@@ -99,17 +99,16 @@ def render_kpis(kpis: dict) -> None:
         <div><dt>Jumlah kejadian pasien masuk</dt><dd class="hc-number" id="kpi-admissions">{number(admission_count)}</dd>
           <dd class="hc-small">Satu catatan mewakili satu kejadian masuk. Satu orang dapat tercatat lebih dari sekali.</dd></div>
         <div><dt>Total nilai tagihan</dt><dd class="hc-number hc-total-number" id="kpi-billing-total">{responsive_total}</dd>
-          <dd class="hc-small">Satuan dataset. Mata uang tidak disebutkan oleh sumber.</dd>
+          <dd class="hc-small">Mata uang tidak disebutkan.</dd>
           {exact_details}
-          <dd class="hc-small"><strong id="kpi-billing-count">{number(billing_count)}</strong> tagihan valid{valid_share}.</dd>
-          <dd class="hc-small"><span id="kpi-billing-excluded">{number(excluded_count)}</span> tagihan negatif dikeluarkan.</dd>
+          <dd class="hc-small"><strong id="kpi-billing-count">{number(billing_count)}</strong> tagihan valid{valid_share}.
+          <span id="kpi-billing-excluded">{number(excluded_count)}</span> tagihan negatif dikeluarkan.</dd>
         </div>
         <div><dt>Median nilai tagihan</dt><dd class="hc-number" id="kpi-billing">{show_number(kpis['billing_median'], 2)}</dd>
-          <dd class="hc-small">Nilai tengah setelah tagihan diurutkan.</dd></div>
+          <dd class="hc-small">Satuan dataset.</dd></div>
         <div><dt>Median usia saat masuk</dt><dd class="hc-number" id="kpi-age">{age_text}{' tahun' if age is not None else ''}</dd>
-          <dd class="hc-small">Nilai tengah usia saat masuk, setelah usia diurutkan.</dd>
-          <dd class="hc-small" id="kpi-age-basis">Dihitung dari {number(kpis['age_count'])} catatan pada pilihan aktif.</dd>
-          <dd class="hc-small">{escape(age_range_note(kpis))}</dd></div>
+          <dd class="hc-small" id="kpi-age-basis">Dihitung dari {number(kpis['age_count'])} catatan pada pilihan aktif.
+          {escape(age_range_note(kpis))}</dd></div>
       </dl>
     """)
 
@@ -254,7 +253,7 @@ def render_trend(result: dict, coverage: pd.DataFrame, scope: str) -> None:
     names = result["kpis"]["conditions"]
     totals = trend_observations(rows, coverage, compare=False)
     partial = totals.loc[totals["admission_month_partial"]]
-    st.markdown("## Tren Penerimaan Pasien per Bulan")
+    st.markdown("## Tren penerimaan pasien per bulan")
     description = st.empty()
     with st.container(key="trend-controls", horizontal=True, gap="medium"):
         compare = False
@@ -265,11 +264,10 @@ def render_trend(result: dict, coverage: pd.DataFrame, scope: str) -> None:
         measure = st.radio("Ukuran tren", [DEFAULT_TREND_MEASURE, "Jumlah catatan"],
                            horizontal=True, key="trend_measure")
     per_day = measure == DEFAULT_TREND_MEASURE
-    metric = "rata-rata penerimaan per hari pada setiap bulan" if per_day else "jumlah kejadian pasien masuk setiap bulan"
+    metric = ("Rata-rata harian per bulan dihitung dari hari kalender dalam cakupan data." if per_day
+              else "Jumlah kejadian pasien masuk pada setiap bulan.")
     series_note = " Setiap garis mewakili satu kondisi medis." if compare else ""
-    description.caption(f"Grafik garis menunjukkan {metric}.{series_note}")
-    if per_day:
-        st.caption("Jumlah catatan dibagi hari kalender dalam cakupan sumber.")
+    description.caption(f"{metric}{series_note}")
     partial_dates = {}
     if not partial.empty:
         items = []
@@ -312,9 +310,9 @@ def render_comparisons(result: dict, scope: str) -> None:
     rows = result["conditions"]
     kpis = result["kpis"]
     with st.container(key="comparisons"):
-        left, right = st.columns(2, gap="medium")
-        with left, st.container(key="condition-panel", border=True):
-            st.markdown("## Pangsa Penerimaan per Kondisi Medis")
+        left, right = st.columns([5, 6], gap="large")
+        with left, st.container(key="condition-panel", gap="small"):
+            st.markdown("## Pangsa penerimaan per kondisi medis")
             if len(rows) > 1:
                 st.caption(
                     f"Garis titik-titik menandai pangsa merata ({number(100 / len(rows), 2)}%) "
@@ -327,12 +325,11 @@ def render_comparisons(result: dict, scope: str) -> None:
                  f"{number(row.admission_count / kpis['admission_count'] * 100, 2)}%")
                 for row in rows.itertuples(index=False)
             ], note="Pangsa dihitung dari seluruh catatan pada pilihan aktif.")
-        with right, st.container(key="billing-panel", border=True):
-            st.markdown("## Sebaran Nilai Tagihan per Kondisi Medis")
+        with right, st.container(key="billing-panel", gap="small"):
+            st.markdown("## Sebaran nilai tagihan per kondisi medis")
             if kpis["billing_count"]:
                 st.caption(
-                    f"Box plot membandingkan nilai tengah dan sebaran {number(kpis['billing_count'])} tagihan valid "
-                    "menurut kondisi medis. Nilai mengikuti satuan dataset."
+                    f"Sebaran {number(kpis['billing_count'])} tagihan valid dalam satuan dataset."
                 )
                 render_chart(billing_distribution, rows, "plot-billing", scope)
                 insight(
@@ -376,16 +373,15 @@ def render_demographics(rows: pd.DataFrame, scope: str, dataset_age_min: int) ->
     age_totals = rows.groupby("age_group", sort=False)["admission_count"].sum()
     max_count = age_totals.max()
     top_groups = ", ".join(age_totals.index[age_totals.eq(max_count)])
-    st.markdown("## Profil Usia dan Gender Pasien saat Masuk")
+    st.markdown("## Profil usia dan gender pasien saat masuk")
     description = st.empty()
     measure = st.radio("Ukuran demografi", ["Jumlah catatan", "Persentase dalam gender"],
                        horizontal=True, key="demography_measure")
     percent = measure == "Persentase dalam gender"
     if percent:
-        description.caption("Batang berpasangan membandingkan proporsi tiap kelompok usia di dalam masing-masing gender.")
-        st.caption("Persentase memakai total catatan pada gender yang sama dalam pilihan aktif sebagai penyebut.")
+        description.caption("Persentase per kelompok usia memakai total catatan pada gender yang sama sebagai penyebut.")
     else:
-        description.caption("Batang berpasangan membandingkan jumlah penerimaan perempuan dan laki-laki pada tiap kelompok usia.")
+        description.caption("Jumlah catatan perempuan dan laki-laki pada tiap kelompok usia.")
     first_group = dataset_age_min // 10 * 10
     if dataset_age_min != first_group:
         st.caption(
@@ -472,7 +468,7 @@ def render_dashboard() -> None:
         <header class="hc-header">
           <p class="hc-source"><strong>Healthcare Dataset v2</strong> · Data sintetis (data buatan untuk analisis)</p>
           <h1>{PAGE_TITLE}</h1>
-          <p>Lihat kapan pasien masuk, kondisi medis yang tercatat, sebaran nilai tagihan, serta profil usia dan gender.</p>
+          <p>Tren masuk, kondisi medis, sebaran tagihan, serta profil usia dan gender.</p>
         </header>
     """)
     try:
@@ -557,10 +553,10 @@ def render_results(frame: pd.DataFrame, start: str, end: str, chosen: list[str])
         # A new selection gets fresh Plotly instances instead of redrawing old results in place.
         scope = "-".join([start, end, *sorted(chosen)])
         coverage = calendar_coverage(frame)
-        with st.container(key="trend-panel", border=True):
+        with st.container(key="trend-panel", gap="small"):
             render_trend(result, coverage, scope)
         render_comparisons(result, scope)
-        with st.container(key="demographics-panel", border=True):
+        with st.container(key="demographics-panel", gap="small"):
             render_demographics(result["demographics"], scope, int(frame["age"].min()))
 
 

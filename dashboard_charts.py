@@ -14,7 +14,7 @@ INK = "#202928"
 SECONDARY = "#4C5B58"
 GRID = "#E3E9E7"
 PARTIAL = "#88582B"
-FONT = "Segoe UI, Arial, sans-serif"
+FONT = "Noto Sans, Arial, sans-serif"
 CONDITIONS = {
     "Arthritis": "Artritis", "Asthma": "Asma", "Cancer": "Kanker",
     "Diabetes": "Diabetes", "Hypertension": "Hipertensi", "Obesity": "Obesitas",

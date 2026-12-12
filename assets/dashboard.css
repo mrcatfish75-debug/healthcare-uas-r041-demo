@@ -1,71 +1,76 @@
 :root {
-  --hc-bg: #F5F7F6;
+  --hc-bg: #F3F5F2;
   --hc-ink: #202928;
-  --hc-secondary: #4C5B58;
+  --hc-secondary: #495954;
   --hc-accent: #175F5A;
-  --hc-line: #DDE5E1;
+  --hc-line: #D6DEDA;
+  --hc-sans: "Noto Sans", Arial, sans-serif;
+  --hc-serif: "Noto Serif", Georgia, serif;
 }
 
 [data-testid="stMainBlockContainer"] {
-  max-width: 1320px;
-  padding-top: 2rem;
+  max-width: 1280px;
+  padding-top: 1.75rem;
   padding-bottom: 3rem;
 }
 
 .st-key-hc-shell {
   container: hc-main / inline-size;
   min-width: 0;
-  padding: clamp(16px, 2.25vw, 32px);
-  border: 1px solid #CCD9D5;
-  border-radius: 22px;
+  padding: clamp(16px, 2.8vw, 36px);
+  border: 1px solid var(--hc-line);
+  border-top: 4px solid var(--hc-accent);
   background: #FFFFFF;
-  box-shadow: 0 12px 32px rgba(20, 47, 54, .07);
 }
 
 .hc-header {
-  background: #142F36;
-  border-inline-start: 4px solid #73C7B6;
-  border-radius: 12px;
-  padding: clamp(20px, 3.3vw, 38px) clamp(16px, 3.1vw, 42px);
+  padding: 0 0 clamp(14px, 2vw, 24px);
+  border-bottom: 1px solid var(--hc-line);
 }
 
 .hc-header h1 {
-  color: #F7FCFB;
-  font-family: "Segoe UI", Arial, sans-serif;
-  font-size: clamp(27px, 4vw, 50px);
-  font-weight: 750;
-  line-height: 1.07;
-  letter-spacing: -.037em;
-  text-wrap: balance;
+  color: var(--hc-ink);
+  font-family: var(--hc-serif);
+  font-size: clamp(27px, 4.05cqi, 48px);
+  font-weight: 700;
+  line-height: 1.13;
+  letter-spacing: -.028em;
   margin: 0;
   padding: 0;
 }
 
 .hc-header p {
-  color: #DAEBE9;
+  color: var(--hc-secondary);
   max-width: 74ch;
-  margin: 12px 0 0;
+  font-size: 15px;
+  line-height: 1.45;
+  margin: 8px 0 0;
 }
 
 .hc-header .hc-source {
-  color: #B2DBD3;
   font-size: 13px;
-  letter-spacing: .015em;
-  font-weight: 600;
-  margin: 0 0 12px;
+  margin: 0 0 9px;
 }
 .hc-source strong {
+  color: var(--hc-accent);
   text-transform: uppercase;
-  letter-spacing: .065em;
-  font-size: .94em;
+  letter-spacing: .055em;
+  font-size: .92em;
 }
+.st-key-filters { padding-top: 8px; }
 .st-key-hc-shell [data-testid="stWidgetLabel"] p { font-weight: 600; }
+.st-key-hc-shell [data-testid="stCaptionContainer"] { opacity: 1; }
 .st-key-hc-shell [data-testid="stCaptionContainer"] p {
   color: var(--hc-secondary);
   line-height: 1.45;
 }
 .hc-small { color: var(--hc-secondary); font-size: 14px; line-height: 1.45; }
-.hc-selection { border-top: 1px solid var(--hc-line); margin: 0; padding: 8px 0 0; }
+.hc-selection {
+  margin: 4px 0 0;
+  padding: 8px 0 0;
+  border-top: 1px solid var(--hc-line);
+  font-size: 13px;
+}
 .st-key-hc-update { display: none; }
 .hc-update {
   margin: 0;
@@ -85,27 +90,34 @@
 )) .st-key-hc-results { visibility: hidden; }
 .hc-kpis {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: 1.1fr 1.13fr 1fr 1fr;
+  padding: 8px 0 0;
   margin: 0;
   font-variant-numeric: tabular-nums;
+  font-family: var(--hc-sans);
 }
-.hc-kpis > div { padding: 4px 16px 8px 0; }
-.hc-kpis > div + div { border-left: 1px solid var(--hc-line); padding-left: 20px; }
-.hc-kpis dt { color: var(--hc-secondary); font-size: 14px; font-weight: 650; line-height: 1.35; }
+.hc-kpis > div { min-width: 0; padding: 0 16px 8px 0; }
+.hc-kpis > div + div { border-inline-start: 1px solid var(--hc-line); padding-inline-start: 16px; }
+.hc-kpis dt { color: var(--hc-ink); font-size: 13px; font-weight: 700; line-height: 1.35; }
 .hc-kpis dd { margin: 0; }
-.hc-kpis dd.hc-small + dd.hc-small { margin-top: 4px; }
+.hc-kpis .hc-small { font-size: 13px; }
 .hc-kpis .hc-number {
   color: var(--hc-ink);
-  font-family: "Segoe UI", Arial, sans-serif;
-  font-size: clamp(28px, 3vw, 38px);
-  font-weight: 600;
-  line-height: 1.2;
-  margin: 4px 0;
+  display: flex;
+  align-items: end;
+  min-height: 48px;
+  font-size: clamp(24px, 2.9cqi, 32px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -.035em;
+  margin: 2px 0 6px;
 }
-.hc-kpis > div:first-child .hc-number { color: var(--hc-accent); }
+.hc-kpis > div:first-child .hc-number {
+  color: var(--hc-accent);
+  font-size: clamp(32px, 4.1cqi, 46px);
+}
 .hc-kpis .hc-total-number {
-  font-size: clamp(19px, 2.4cqi, 32px);
-  letter-spacing: -.025em;
+  font-size: clamp(20px, 2.43cqi, 29px);
 }
 .hc-bill-full {
   white-space: nowrap;
@@ -141,18 +153,27 @@
 .hc-medians dt { color: var(--hc-secondary); }
 .hc-medians dd { margin: 0; font-weight: 600; }
 
-.st-key-trend-panel, .st-key-condition-panel,
-.st-key-billing-panel, .st-key-demographics-panel { background: #FFF; }
+.st-key-trend-panel, .st-key-comparisons, .st-key-demographics-panel {
+  border-top: 1px solid var(--hc-line);
+  margin-top: clamp(10px, 1.7cqi, 20px);
+  padding-top: clamp(14px, 1.9cqi, 22px);
+}
+.st-key-trend-panel { border-top: 2px solid var(--hc-accent); }
+.st-key-billing-panel {
+  border-inline-start: 1px solid var(--hc-line);
+  padding-inline-start: clamp(14px, 2.1cqi, 26px);
+}
 .st-key-trend-panel h2, .st-key-condition-panel h2,
 .st-key-billing-panel h2, .st-key-demographics-panel h2 {
-  font-family: "Segoe UI", Arial, sans-serif;
-  font-size: clamp(19px, 2.1vw, 25px);
+  font-family: var(--hc-serif);
+  font-size: clamp(20px, 2.3cqi, 26px);
   font-weight: 700;
   line-height: 1.18;
-  letter-spacing: -.015em;
-  text-wrap: balance;
+  letter-spacing: -.02em;
   padding: 0;
 }
+.st-key-trend-panel h2 { font-size: clamp(22px, 3cqi, 33px); }
+.st-key-hc-shell .main-svg text { font-variant-numeric: tabular-nums; }
 .st-key-trend-compact, .st-key-demo-compact { display: none; }
 .hc-insight { color: var(--hc-secondary); font-size: 14px; margin: 0; }
 .hc-insight-primary {
@@ -196,7 +217,7 @@
 }
 
 .hc-table-details { scroll-margin-top: 64px; font-variant-numeric: tabular-nums; }
-.hc-table-wide { padding: 0 16px 4px; border: 1px solid var(--hc-line); border-radius: 10px; background: #FFF; }
+.hc-table-wide[open] { border-top: 1px solid var(--hc-line); }
 .hc-table-details summary {
   color: var(--hc-accent);
   cursor: pointer;
@@ -240,7 +261,13 @@
 
 @container hc-main (max-width: 780px) {
   .st-key-comparisons [data-testid="stHorizontalBlock"] { flex-direction: column; }
-  .st-key-comparisons [data-testid="stColumn"] { width: 100%; flex: 1 1 auto; }
+  .st-key-comparisons [data-testid="stColumn"] { width: 100%; min-width: 0; flex: 1 1 auto; }
+  .st-key-billing-panel {
+    border-inline-start: 0;
+    border-top: 1px solid var(--hc-line);
+    padding-inline-start: 0;
+    padding-top: 16px;
+  }
   .hc-scroll-note { display: block; }
   .hc-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hc-kpis > div:nth-child(3) { border-left: 0; padding-left: 0; }
@@ -255,16 +282,19 @@
 @container hc-main (max-width: 480px) {
   .hc-kpis > div { padding-right: 8px; }
   .hc-kpis > div:nth-child(even) { padding-left: 12px; }
-  .hc-kpis dt { min-height: 2.7em; }
+  .hc-kpis dt { min-height: 2.6em; }
   .hc-kpis .hc-number { font-size: 24px; }
+  .hc-kpis > div:nth-child(n+3) .hc-number { min-height: 0; }
   .hc-kpis .hc-total-number { font-size: clamp(19px, 6cqi, 24px); }
-  .hc-table-wide { padding: 0 12px 4px; }
 }
 
 @media (max-width: 520px) {
   [data-testid="stMainBlockContainer"] { padding: 1.25rem 10px 2rem; }
-  .st-key-hc-shell { padding: 12px; border-radius: 16px; }
+  .st-key-hc-shell { padding: 14px 12px; }
+  .st-key-hc-shell, .st-key-hc-results, .st-key-trend-panel { gap: 12px; }
   .st-key-filters { gap: 12px; }
+  .st-key-filters button,
+  .st-key-filters [data-baseweb="select"] > div { min-height: 44px; }
   .st-key-filters > :is(.st-key-month_start, .st-key-month_end) {
     flex: 0 0 calc(50% - 6px);
     width: calc(50% - 6px);
@@ -279,11 +309,10 @@
   .st-key-condition-picker [data-testid="stPopoverButton"] p { font-size: 14px; white-space: nowrap; }
 }
 
-/* One native popover, with all condition choices inside. */
 .hc-filter-label { margin: 0 0 6px; font-size: 14px; font-weight: 600; color: var(--hc-ink); }
 .st-key-filters [data-baseweb="select"] > div {
-  border-color: #BFCBC7;
-  background-color: #F7FAF9;
+  border-color: #A2B2AC;
+  background-color: #FFF;
 }
 .st-key-filters [data-baseweb="select"]:focus-within > div { border-color: var(--hc-accent); }
 .st-key-condition-picker [data-testid="stPopoverButton"] { justify-content: space-between; background: #FFF; }

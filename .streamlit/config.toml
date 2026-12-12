@@ -1,13 +1,32 @@
 [theme]
 base = "light"
 primaryColor = "#175F5A"
-backgroundColor = "#F5F7F6"
+backgroundColor = "#F3F2EE"
 secondaryBackgroundColor = "#FFFFFF"
 textColor = "#202928"
-font = "sans serif"
+font = "Noto Sans, sans-serif"
+headingFont = "Noto Serif, Georgia, serif"
+baseRadius = "0.25rem"
+buttonRadius = "0.25rem"
+
+[[theme.fontFaces]]
+family = "Noto Sans"
+url = "app/static/NotoSans-Regular.woff"
+weight = 400
+
+[[theme.fontFaces]]
+family = "Noto Sans"
+url = "app/static/NotoSans-Bold.woff"
+weight = 700
+
+[[theme.fontFaces]]
+family = "Noto Serif"
+url = "app/static/NotoSerif-Bold.woff"
+weight = 700
 
 [server]
 headless = true
+enableStaticServing = true
 
 [browser]
 gatherUsageStats = false
